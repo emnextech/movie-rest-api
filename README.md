@@ -4,12 +4,12 @@
 
 **A fast, ad‑free streaming API: TMDb discovery metadata + resolved, ready‑to‑play streams, subtitles and downloads — for movies, full TV series and live sports — as clean, stable JSON.**
 
-[![Status](https://img.shields.io/badge/status-live-brightgreen?style=flat-square)](https://developers.emnexmovies.cc/status)
-[![Developer Portal](https://img.shields.io/badge/developer%20portal-developers.emnexmovies.cc-3f6fe0?style=flat-square)](https://developers.emnexmovies.cc)
-[![Base](https://img.shields.io/badge/base-api.emnexmovies.cc-blue?style=flat-square)](https://api.emnexmovies.cc)
+[![Status](https://img.shields.io/badge/status-live-brightgreen?style=flat-square)](https://developers.7lm.app/status)
+[![Developer Portal](https://img.shields.io/badge/developer%20portal-developers.7lm.app-3f6fe0?style=flat-square)](https://developers.7lm.app)
+[![Base](https://img.shields.io/badge/base-api.7lm.app-blue?style=flat-square)](https://api.7lm.app)
 [![Telegram](https://img.shields.io/badge/Telegram-@bughunter31-26A5E4?style=flat-square&logo=telegram)](https://t.me/bughunter31)
 
-### → [**Developer portal & dashboard**](https://developers.emnexmovies.cc) · [**Get a free key**](https://developers.emnexmovies.cc) · [**Live docs**](https://developers.emnexmovies.cc/docs)
+### → [**Developer portal & dashboard**](https://developers.7lm.app) · [**Get a free key**](https://developers.7lm.app) · [**Live docs**](https://developers.7lm.app/docs)
 
 </div>
 
@@ -17,7 +17,7 @@ A hosted HTTP **movie, TV and sports API** that gives your app everything it nee
 build a streaming or discovery product — without running any scrapers, proxies, or
 stream resolvers of your own. You call clean JSON endpoints; we handle the hard parts.
 
-> **Get a free key in under a minute** at **[developers.emnexmovies.cc](https://developers.emnexmovies.cc)** —
+> **Get a free key in under a minute** at **[developers.7lm.app](https://developers.7lm.app)** —
 > pick a username, no credit card. **One key also works for the Anime and Manga APIs.**
 
 ---
@@ -25,12 +25,12 @@ stream resolvers of your own. You call clean JSON endpoints; we handle the hard 
 ## Quick start
 
 ```bash
-# 1. Get a free key at https://developers.emnexmovies.cc
+# 1. Get a free key at https://developers.7lm.app
 # 2. Send it in the x-api-key header on every request:
-curl "https://api.emnexmovies.cc/api/v2/trending" -H "x-api-key: YOUR_KEY"
+curl "https://api.7lm.app/api/v2/trending" -H "x-api-key: YOUR_KEY"
 ```
 
-- **Base URL** — `https://api.emnexmovies.cc` (the alias `https://api.7lm.app` also works)
+- **Base URL** — `https://api.7lm.app` (the alias `https://api.emnexmovies.cc` also works)
 - **Auth** — `x-api-key: YOUR_KEY` header (or `?api_key=` query param). Health check at `/health`.
 - **One key, three APIs** — the same key works for **Movies/TV**, **Anime** (`/anime/*`) and **Manga** (`/manga/*`).
 - **CORS‑enabled**, predictable JSON. Documented fields are additive — we don't remove or rename them without notice.
@@ -52,7 +52,7 @@ Both are live and supported. New projects should build on **v2**.
 
 ## API v2 reference (recommended)
 
-All endpoints are `GET` under `https://api.emnexmovies.cc`. List endpoints return
+All endpoints are `GET` under `https://api.7lm.app`. List endpoints return
 `{ items, pager }`; a card is `{ id, type, title, year, poster, backdrop, rating, overview }`.
 
 ### Search & discovery
@@ -94,8 +94,8 @@ GET /api/v2/sources/tv/{id}?season=&episode=
 {
   "adFree": true,
   "sources": [
-    { "quality": "1080p", "resolution": 1080, "url": "https://api.emnexmovies.cc/mhls?u=...", "type": "hls" },
-    { "quality": "720p",  "resolution": 720,  "url": "https://api.emnexmovies.cc/mhls?u=...", "type": "hls" }
+    { "quality": "1080p", "resolution": 1080, "url": "https://api.7lm.app/mhls?u=...", "type": "hls" },
+    { "quality": "720p",  "resolution": 720,  "url": "https://api.7lm.app/mhls?u=...", "type": "hls" }
   ]
 }
 ```
@@ -142,7 +142,7 @@ Standard HTTP status codes with a JSON `{ "error": "..." }` body.
 
 Each plan has a monthly quota and a per‑second rate. Free to start; **paid tiers from
 $3/mo** add higher quotas and dedicated throughput — see the
-[portal](https://developers.emnexmovies.cc).
+[portal](https://developers.7lm.app).
 
 ---
 
@@ -151,7 +151,7 @@ Paste this into Claude Code, Cursor or another agent to wire the API into your a
 
 ```
 Task: integrate the Movies API (v2).
-Base: https://api.emnexmovies.cc   Auth: x-api-key header (one key also covers anime + manga).
+Base: https://api.7lm.app   Auth: x-api-key header (one key also covers anime + manga).
 IDs are TMDb integers + a type of "movie" | "tv". Streams come back as ad-free HLS.
 
 Endpoints (GET):
@@ -170,17 +170,17 @@ Shapes:
   srcs -> { adFree: true, sources: [{ quality, resolution, url, type:"hls" }] }
 
 Build a v2 client with the x-api-key header; play sources with hls.js (native HLS on
-Safari). Handle 401 (bad key) and 429 (quota). Reference: https://developers.emnexmovies.cc/docs
+Safari). Handle 401 (bad key) and 429 (quota). Reference: https://developers.7lm.app/docs
 ```
 
 ---
 
 ## Source code, custom plans, or questions
 The full interactive docs and a free key are self‑serve on the
-**[developer portal](https://developers.emnexmovies.cc)**. For source‑code access, a
+**[developer portal](https://developers.7lm.app)**. For source‑code access, a
 self‑hosted deployment, or anything custom:
 
-### **Email: support@emnexmovies.cc** · **Telegram: [@bughunter31](https://t.me/bughunter31)**
+### **Email: support@7lm.app** · **Telegram: [@bughunter31](https://t.me/bughunter31)**
 
 Send your use case (app type, expected volume, movies/TV/sports) and we'll get you set up quickly.
 
@@ -193,7 +193,7 @@ Send your use case (app type, expected volume, movies/TV/sports) and we'll get y
 movie REST API · sports streaming API · soccer streaming API · HLS streaming API ·
 movie metadata API · TMDb movie API · watch & download movies API for developers
 
-Ad‑free resolved streams · built for developers · support@emnexmovies.cc
+Ad‑free resolved streams · built for developers · support@7lm.app
 
 </sub>
 </div>
