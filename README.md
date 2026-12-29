@@ -1,62 +1,84 @@
-<div align="center">
-
-# Movie API — Movie, TV & Sports Streaming API for Developers
-
-**A fast, ad‑free streaming API: TMDb discovery metadata + resolved, ready‑to‑play streams, subtitles and downloads — for movies, full TV series and live sports — as clean, stable JSON.**
-
-[![Status](https://img.shields.io/badge/status-live-brightgreen?style=flat-square)](https://developers.7lm.app/status)
-[![Developer Portal](https://img.shields.io/badge/developer%20portal-developers.7lm.app-3f6fe0?style=flat-square)](https://developers.7lm.app)
-[![Base](https://img.shields.io/badge/base-api.7lm.app-blue?style=flat-square)](https://api.7lm.app)
-[![Telegram](https://img.shields.io/badge/Telegram-@bughunter31-26A5E4?style=flat-square&logo=telegram)](https://t.me/bughunter31)
-
-### → [**Developer portal & dashboard**](https://developers.7lm.app) · [**Get a free key**](https://developers.7lm.app) · [**Live docs**](https://developers.7lm.app/docs)
-
-</div>
-
-A hosted HTTP **movie, TV and sports API** that gives your app everything it needs to
-build a streaming or discovery product — without running any scrapers, proxies, or
-stream resolvers of your own. You call clean JSON endpoints; we handle the hard parts.
-
-> **Get a free key in under a minute** at **[developers.7lm.app](https://developers.7lm.app)** —
-> pick a username, no credit card. **One key also works for the Anime and Manga APIs.**
+<p align="center">
+  <h1 align="center">7lm Movie API</h1>
+  <p align="center">
+    <strong>One API for Movies, TV &amp; Live Sports — ad‑free streams + rich metadata as clean JSON</strong>
+  </p>
+  <p align="center">
+    <a href="https://developers.7lm.app">Portal</a> &middot;
+    <a href="https://developers.7lm.app/docs">Documentation</a> &middot;
+    <a href="https://developers.7lm.app/pricing">Pricing</a> &middot;
+    <a href="https://developers.7lm.app/status">Status</a> &middot;
+    <a href="https://t.me/bughunter31">Telegram</a>
+  </p>
+</p>
 
 ---
 
-## Quick start
+[![API Status](https://img.shields.io/badge/API-Online-brightgreen)](https://developers.7lm.app/status)
+[![Streams](https://img.shields.io/badge/Streams-Ad--free%20HLS-blue)](https://developers.7lm.app/docs)
+[![Catalog](https://img.shields.io/badge/Catalog-Movies%20%C2%B7%20TV%20%C2%B7%20Sports-orange)](https://developers.7lm.app/docs)
+[![One key](https://img.shields.io/badge/One%20key-Movies%20%2B%20Anime%20%2B%20Manga-8a5cf6)](https://developers.7lm.app)
+
+## Overview
+
+**7lm Movie API** is a hosted REST API that gives your app everything it needs to build a
+streaming or discovery product — **TMDb discovery metadata** plus **resolved, ad‑free HLS
+streams**, subtitles and downloads, for **movies, full TV series and live sports** — without
+running any scrapers, proxies or stream resolvers of your own. You call clean JSON endpoints;
+we handle the hard parts behind them.
+
+### What you get
+
+| | |
+|---|---|
+| **Catalog** | Movies, full TV series (seasons & episodes), and live sports |
+| **Metadata** | TMDb‑native: trending, discover, genres, people, images, videos, credits |
+| **Streams** | Resolved **ad‑free HLS**, up to 1080p, proxied — no iframes, no ads, no referer headaches |
+| **Extras** | VTT subtitles, multiple dub languages, per‑quality download links (v1) |
+| **IDs** | TMDb integers + type `movie` \| `tv` — interoperates with everything |
+| **One key** | The same key also unlocks the **Anime** (`/anime/*`) and **Manga** (`/manga/*`) APIs |
+| **Format** | One predictable, CORS‑enabled JSON shape for web and mobile |
+
+## Quick Start
+
+### 1. Get your API key
+
+Register at **[developers.7lm.app](https://developers.7lm.app)** — pick a username, free, no credit card.
+The same key works for Movies, Anime and Manga.
+
+### 2. Make your first request
 
 ```bash
-# 1. Get a free key at https://developers.7lm.app
-# 2. Send it in the x-api-key header on every request:
-curl "https://api.7lm.app/api/v2/trending" -H "x-api-key: YOUR_KEY"
+curl "https://api.7lm.app/api/v2/trending" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+### 3. Response
+
+```json
+{
+  "items": [
+    { "id": 27205, "type": "movie", "title": "Inception",
+      "year": "2010", "rating": 8.4,
+      "poster": "https://image.tmdb.org/t/p/w500/..." }
+  ],
+  "pager": { "page": 1, "totalPages": 500, "totalResults": 10000 }
+}
 ```
 
 - **Base URL** — `https://api.7lm.app` (the alias `https://api.emnexmovies.cc` also works)
-- **Auth** — `x-api-key: YOUR_KEY` header (or `?api_key=` query param). Health check at `/health`.
-- **One key, three APIs** — the same key works for **Movies/TV**, **Anime** (`/anime/*`) and **Manga** (`/manga/*`).
-- **CORS‑enabled**, predictable JSON. Documented fields are additive — we don't remove or rename them without notice.
+- **Auth** — `x-api-key: YOUR_KEY` header (or `?api_key=` query param)
+- **Health** — `GET /health`
 
----
+## API Endpoints
 
-## Two ways in
+Every list endpoint returns `{ items, pager }`; a card is
+`{ id, type, title, year, poster, backdrop, rating, overview }`.
 
-| | **API v2 — recommended** | **API v1 — legacy** |
-|---|---|---|
-| IDs | **TMDb integers** + type `movie`\|`tv` (interoperates with everything) | opaque catalog strings from its own search |
-| Metadata | Full TMDb discovery (trending, discover, genres, people, seasons…) | MovieBox catalog (homepage, trending, filter, search) |
-| Streams | **Ad‑free HLS**, resolved & proxied (up to 1080p) | Multi‑quality **H.264 MP4** (360p–1080p) **+ download links** |
-| Build new on | ✅ **v2** | only if you need MP4 downloads |
+### Search & Discovery
+Search and browse the full TMDb catalog.
 
-Both are live and supported. New projects should build on **v2**.
-
----
-
-## API v2 reference (recommended)
-
-All endpoints are `GET` under `https://api.7lm.app`. List endpoints return
-`{ items, pager }`; a card is `{ id, type, title, year, poster, backdrop, rating, overview }`.
-
-### Search & discovery
-```
+```bash
 GET /api/v2/search/{query}?type=movie|tv|person
 GET /api/v2/trending?window=day|week
 GET /api/v2/popular
@@ -67,8 +89,12 @@ GET /api/v2/discover?genre=&year=&sort=&minRating=
 GET /api/v2/genres
 ```
 
-### Titles, seasons & people
-```
+[Full docs →](https://developers.7lm.app/docs)
+
+### Titles, Seasons & People
+Full detail by TMDb id; `{type}` is `movie` or `tv`.
+
+```bash
 GET /api/v2/movie/{id}                         # overview, cast, runtime, trailer, imdbId
 GET /api/v2/tv/{id}                            # seasons, networks, cast
 GET /api/v2/tv/{id}/season/{n}
@@ -81,43 +107,37 @@ GET /api/v2/collection/{id}
 GET /api/v2/find/{imdbId}?source=imdb_id       # resolve an IMDb id to a TMDb title
 ```
 
-### Ad‑free sources
+[Full docs →](https://developers.7lm.app/docs)
+
+### Ad‑free Sources
 One call resolves a title to ready‑to‑play, **ad‑free HLS** — highest quality first.
 Point hls.js, Vidstack, a native `<video>`, ExoPlayer or AVPlayer at the `url`.
-```
+
+```bash
 GET /api/v2/sources/movie/{id}
 GET /api/v2/sources/tv/{id}?season=&episode=
 ```
 
-```jsonc
-// GET /api/v2/sources/movie/27205
-{
-  "adFree": true,
-  "sources": [
-    { "quality": "1080p", "resolution": 1080, "url": "https://api.7lm.app/mhls?u=...", "type": "hls" },
-    { "quality": "720p",  "resolution": 720,  "url": "https://api.7lm.app/mhls?u=...", "type": "hls" }
-  ]
-}
-```
+[Full docs →](https://developers.7lm.app/docs)
 
----
+### Live Sports
+Live & upcoming matches — football, basketball, tennis, cricket, volleyball — with teams,
+scores, leagues and resolved HLS. Pick a sport with `?sport=` (default `football`).
 
-## Live sports
-Live & upcoming matches — football, basketball, tennis, cricket, volleyball — with
-teams, scores, leagues and resolved HLS. Pick a sport with `?sport=` (default `football`).
-```
+```bash
 GET /api/sports/types
 GET /api/sports/matches?sport=&page=
 GET /api/sports/match/{id}?sport=
 GET /api/sports/leagues?sport=
 ```
 
----
+[Full docs →](https://developers.7lm.app/docs)
 
-## API v1 reference (legacy — MP4 + downloads)
-The original MovieBox‑backed API. IDs are opaque catalog strings from its own search.
-Still supported; use it when you specifically want **multi‑quality MP4 with download links**.
-```
+### API v1 (legacy — MP4 + downloads)
+The original MovieBox‑backed API. IDs are opaque catalog strings from its own search. Use it
+when you specifically want **multi‑quality MP4 with download links**; new projects should build on v2.
+
+```bash
 GET /api/homepage
 GET /api/trending
 GET /api/filter?genre=&country=&page=
@@ -127,73 +147,113 @@ GET /api/sources/{id}?season=&episode=         # multi-quality MP4 + downloads
 GET /api/subtitles/{id}?season=&episode=       # VTT subtitle tracks
 ```
 
----
+[Full docs →](https://developers.7lm.app/docs)
 
-## Errors & limits
+## Authentication
+
+All requests take an API key in the `x-api-key` header (or an `api_key` query param):
+
+```bash
+x-api-key: YOUR_API_KEY
+```
+
+Register at **[developers.7lm.app](https://developers.7lm.app)** for a free key. The same key
+works across Movies, Anime and Manga. Movies serve a small anonymous allowance without a key;
+send yours to lift the limits. You never need your own TMDb key.
+
+## Pricing
+
+| Plan | Price | Requests / month | Rate | Support |
+|------|-------|------------------|------|---------|
+| Free | $0/mo | 1,000 | 2 req/s | Community |
+| Starter | $3/mo | 25,000 | 10 req/s | Standard + usage dashboard |
+| Pro | $8/mo | 200,000 | 25 req/s | Priority |
+| Custom | Contact | Higher | Dedicated | Dedicated |
+
+[View pricing →](https://developers.7lm.app/pricing)
+
+## Sample Responses
+
+### Search / list
+
+```json
+{
+  "items": [
+    { "id": 27205, "type": "movie", "title": "Inception", "year": "2010", "rating": 8.4 }
+  ],
+  "pager": { "page": 1, "totalPages": 1, "totalResults": 1 }
+}
+```
+
+### TV season
+
+```json
+{
+  "id": 1399, "name": "Game of Thrones",
+  "episodes": [
+    { "episode": 1, "title": "Winter Is Coming", "air": "2011", "runtime": 62 }
+  ]
+}
+```
+
+### Ad‑free sources
+
+```json
+{
+  "adFree": true,
+  "sources": [
+    { "quality": "1080p", "resolution": 1080, "url": "https://api.7lm.app/mhls?u=...", "type": "hls" },
+    { "quality": "720p",  "resolution": 720,  "url": "https://api.7lm.app/mhls?u=...", "type": "hls" }
+  ]
+}
+```
+
+## Errors
+
 Standard HTTP status codes with a JSON `{ "error": "..." }` body.
 
 | Code | Meaning |
-|---|---|
+|------|---------|
 | `401` | Missing or invalid API key |
 | `403` | Key disabled or expired |
 | `429` | Rate limit or monthly quota exceeded |
 | `404` | Unknown endpoint or resource |
 | `502` | Upstream busy — retry |
 
-Each plan has a monthly quota and a per‑second rate. Free to start; **paid tiers from
-$3/mo** add higher quotas and dedicated throughput — see the
-[portal](https://developers.7lm.app).
+## FAQ
+
+**Q: What is the 7lm Movie API?**
+A: A unified REST API that gives developers ad‑free, resolved streams plus rich TMDb metadata for
+movies, TV series and live sports through one consistent JSON interface.
+
+**Q: Do I need an API key?**
+A: Yes for full access — get one free at [developers.7lm.app](https://developers.7lm.app). The same key
+also works for the Anime and Manga APIs. Movies serve a small anonymous allowance without a key.
+
+**Q: What format are the streams?**
+A: v2 delivers ad‑free **HLS** (`.m3u8`) that plays natively on mobile/Safari and via hls.js on desktop,
+proxied through us. The legacy v1 API delivers multi‑quality **MP4** with download links.
+
+**Q: What IDs does it use?**
+A: v2 uses **TMDb integers** with a type of `movie` or `tv`, so your catalog interoperates with
+anything TMDb‑based. Use `/api/v2/find/{imdbId}` to resolve an IMDb id.
+
+**Q: Can I use it in production?**
+A: Yes — one stable, CORS‑enabled JSON shape; documented fields are additive (never removed or renamed
+without notice). Higher quotas and dedicated throughput are available on paid tiers.
+
+## Links
+
+- **Portal & dashboard**: [developers.7lm.app](https://developers.7lm.app)
+- **Docs**: [developers.7lm.app/docs](https://developers.7lm.app/docs)
+- **Pricing**: [developers.7lm.app/pricing](https://developers.7lm.app/pricing)
+- **Status**: [developers.7lm.app/status](https://developers.7lm.app/status)
+- **Telegram**: [@bughunter31](https://t.me/bughunter31)
+- **Email**: support@7lm.app
 
 ---
 
-## Building with an AI agent?
-Paste this into Claude Code, Cursor or another agent to wire the API into your app:
-
-```
-Task: integrate the Movies API (v2).
-Base: https://api.7lm.app   Auth: x-api-key header (one key also covers anime + manga).
-IDs are TMDb integers + a type of "movie" | "tv". Streams come back as ad-free HLS.
-
-Endpoints (GET):
-  /api/v2/search/{q}?type=movie|tv|person
-  /api/v2/trending|popular|top-rated|now-playing|upcoming
-  /api/v2/discover?type=&genre=&year=&sort=&minRating=
-  /api/v2/movie/{id}  ·  /api/v2/tv/{id}  ·  /api/v2/tv/{id}/season/{n}
-  /api/v2/{type}/{id}/similar|recommendations|images|videos|credits
-  /api/v2/find/{imdbId}?source=imdb_id
-  /api/v2/sources/movie/{id}             (ad-free HLS)
-  /api/v2/sources/tv/{id}?season=&episode=
-
-Shapes:
-  list -> { items: Card[], pager: { page, totalPages, totalResults } }
-  card -> { id, type, title, year, poster, backdrop, rating, overview }
-  srcs -> { adFree: true, sources: [{ quality, resolution, url, type:"hls" }] }
-
-Build a v2 client with the x-api-key header; play sources with hls.js (native HLS on
-Safari). Handle 401 (bad key) and 429 (quota). Reference: https://developers.7lm.app/docs
-```
-
----
-
-## Source code, custom plans, or questions
-The full interactive docs and a free key are self‑serve on the
-**[developer portal](https://developers.7lm.app)**. For source‑code access, a
-self‑hosted deployment, or anything custom:
-
-### **Email: support@7lm.app** · **Telegram: [@bughunter31](https://t.me/bughunter31)**
-
-Send your use case (app type, expected volume, movies/TV/sports) and we'll get you set up quickly.
-
----
-
-<div align="center">
-<sub>
-
-**Keywords:** movie API · movie streaming API · TV series API · free movie API ·
-movie REST API · sports streaming API · soccer streaming API · HLS streaming API ·
-movie metadata API · TMDb movie API · watch & download movies API for developers
-
-Ad‑free resolved streams · built for developers · support@7lm.app
-
-</sub>
-</div>
+<p align="center">
+  <strong>7lm Movie API</strong> &mdash; Movies, TV &amp; Live Sports, ad‑free, for developers<br/>
+  <a href="https://developers.7lm.app">developers.7lm.app</a> &middot; support@7lm.app
+</p>
