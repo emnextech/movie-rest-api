@@ -17,7 +17,7 @@
 [![API Status](https://img.shields.io/badge/API-Online-brightgreen)](https://developers.7lm.app/status)
 [![Streams](https://img.shields.io/badge/Streams-Ad--free%20HLS-blue)](https://developers.7lm.app/docs)
 [![Catalog](https://img.shields.io/badge/Catalog-Movies%20%C2%B7%20TV%20%C2%B7%20Sports-orange)](https://developers.7lm.app/docs)
-[![One key](https://img.shields.io/badge/One%20key-Movies%20%2B%20Anime%20%2B%20Manga-8a5cf6)](https://developers.7lm.app)
+[![One key](https://img.shields.io/badge/One%20key-Movies%20%2B%20Anime%20%2B%20Manga%20%2B%20Music-8a5cf6)](https://developers.7lm.app)
 
 ## Overview
 
@@ -34,9 +34,9 @@ we handle the hard parts behind them.
 | **Catalog** | Movies, full TV series (seasons & episodes), and live sports |
 | **Metadata** | TMDb‑native: trending, discover, genres, people, images, videos, credits |
 | **Streams** | Resolved **ad‑free HLS**, up to 1080p, proxied — no iframes, no ads, no referer headaches |
-| **Extras** | VTT subtitles, multiple dub languages, per‑quality download links (v1) |
+| **Extras** | VTT subtitles, multiple dub languages, download links on the Max plan (v1) |
 | **IDs** | TMDb integers + type `movie` \| `tv` — interoperates with everything |
-| **One key** | The same key also unlocks the **Anime** (`/anime/*`) and **Manga** (`/manga/*`) APIs |
+| **One key** | The same key also unlocks the **Anime** (`/anime/*`), **Manga** (`/manga/*`) and **Music** (`/music/*`) APIs |
 | **Format** | One predictable, CORS‑enabled JSON shape for web and mobile |
 
 ## Quick Start
@@ -44,7 +44,7 @@ we handle the hard parts behind them.
 ### 1. Get your API key
 
 Register at **[developers.7lm.app](https://developers.7lm.app)** — pick a username, free, no credit card.
-The same key works for Movies, Anime and Manga.
+The same key works for Movies, Anime, Manga and Music.
 
 ### 2. Make your first request
 
@@ -116,6 +116,8 @@ Point hls.js, Vidstack, a native `<video>`, ExoPlayer or AVPlayer at the `url`.
 ```bash
 GET /api/v2/sources/movie/{id}
 GET /api/v2/sources/tv/{id}?season=&episode=
+GET /api/v2/subtitles/movie/{id}               # VTT subtitle tracks
+GET /api/v2/subtitles/tv/{id}?season=&episode=
 ```
 
 [Full docs →](https://developers.7lm.app/docs)
@@ -133,9 +135,9 @@ GET /api/sports/leagues?sport=
 
 [Full docs →](https://developers.7lm.app/docs)
 
-### API v1 (legacy — MP4 + downloads)
+### API v1 (legacy)
 The original MovieBox‑backed API. IDs are opaque catalog strings from its own search. Use it
-when you specifically want **multi‑quality MP4 with download links**; new projects should build on v2.
+when you need **download links** (Max plan); new projects should build on v2.
 
 ```bash
 GET /api/homepage
@@ -143,7 +145,7 @@ GET /api/trending
 GET /api/filter?genre=&country=&page=
 GET /api/search/{query}
 GET /api/movie/{id}
-GET /api/sources/{id}?season=&episode=         # multi-quality MP4 + downloads
+GET /api/sources/{id}?season=&episode=         # streams, plus download links on the Max plan
 GET /api/subtitles/{id}?season=&episode=       # VTT subtitle tracks
 ```
 
@@ -158,17 +160,21 @@ x-api-key: YOUR_API_KEY
 ```
 
 Register at **[developers.7lm.app](https://developers.7lm.app)** for a free key. The same key
-works across Movies, Anime and Manga. Movies serve a small anonymous allowance without a key;
+works across Movies, Anime, Manga and Music. Movies serve a small anonymous allowance without a key;
 send yours to lift the limits. You never need your own TMDb key.
 
 ## Pricing
 
-| Plan | Price | Requests / month | Rate | Support |
-|------|-------|------------------|------|---------|
-| Free | $0/mo | 1,000 | 2 req/s | Community |
-| Starter | $3/mo | 25,000 | 10 req/s | Standard + usage dashboard |
-| Pro | $8/mo | 200,000 | 25 req/s | Priority |
-| Custom | Contact | Higher | Dedicated | Dedicated |
+One plan covers movies, TV, anime, manga and music. Movies and anime share the video hours.
+
+| Plan | Price | Video hours / month | Manga and music requests / day | Support |
+|------|-------|---------------------|--------------------------------|---------|
+| Free | $0 | 10 | 1,000 each | Community |
+| Starter | $3/mo | 500 | 10,000 each | Standard |
+| Pro | $8/mo | 1,500 | 10,000 each | Priority |
+| Max | $199/yr | 4,000 | 10,000 each | Priority |
+
+Paid plans can add 500 more hours for $3.
 
 [View pricing →](https://developers.7lm.app/pricing)
 
@@ -216,7 +222,7 @@ Standard HTTP status codes with a JSON `{ "error": "..." }` body.
 |------|---------|
 | `401` | Missing or invalid API key |
 | `403` | Key disabled or expired |
-| `429` | Rate limit or monthly quota exceeded |
+| `429` | Too many requests, or video hours used up |
 | `404` | Unknown endpoint or resource |
 | `502` | Upstream busy — retry |
 
@@ -228,11 +234,11 @@ movies, TV series and live sports through one consistent JSON interface.
 
 **Q: Do I need an API key?**
 A: Yes for full access — get one free at [developers.7lm.app](https://developers.7lm.app). The same key
-also works for the Anime and Manga APIs. Movies serve a small anonymous allowance without a key.
+also works for the Anime, Manga and Music APIs. Movies serve a small anonymous allowance without a key.
 
 **Q: What format are the streams?**
 A: v2 delivers ad‑free **HLS** (`.m3u8`) that plays natively on mobile/Safari and via hls.js on desktop,
-proxied through us. The legacy v1 API delivers multi‑quality **MP4** with download links.
+proxied through us. The legacy v1 API adds download links on the Max plan.
 
 **Q: What IDs does it use?**
 A: v2 uses **TMDb integers** with a type of `movie` or `tv`, so your catalog interoperates with
@@ -240,7 +246,7 @@ anything TMDb‑based. Use `/api/v2/find/{imdbId}` to resolve an IMDb id.
 
 **Q: Can I use it in production?**
 A: Yes — one stable, CORS‑enabled JSON shape; documented fields are additive (never removed or renamed
-without notice). Higher quotas and dedicated throughput are available on paid tiers.
+without notice). Paid plans include more video hours.
 
 ## Links
 
