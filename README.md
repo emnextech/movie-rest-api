@@ -36,7 +36,7 @@ we handle the hard parts behind them.
 | **Catalog** | Movies, full TV series (seasons & episodes), and live sports |
 | **Metadata** | TMDb‑native: trending, discover, genres, people, images, videos, credits |
 | **Streams** | Resolved **ad‑free HLS**, up to 1080p, proxied — no iframes, no ads, no referer headaches |
-| **Extras** | VTT subtitles, multiple dub languages, download links on the Max plan (v1) |
+| **Extras** | VTT subtitles, multiple dub languages, download links (v1, not on the free key) |
 | **IDs** | TMDb integers + type `movie` \| `tv` — interoperates with everything |
 | **One key** | The same key also unlocks the **Anime** (`/anime/*`), **Manga** (`/manga/*`) and **Music** (`/music/*`) APIs |
 | **Format** | One predictable, CORS‑enabled JSON shape for web and mobile |
@@ -139,7 +139,7 @@ GET /api/sports/leagues?sport=
 
 ### API v1 (legacy)
 The original MovieBox‑backed API. IDs are opaque catalog strings from its own search. Use it
-when you need **download links** (Max plan); new projects should build on v2.
+when you need **download links** (not on the free key); new projects should build on v2.
 
 ```bash
 GET /api/homepage
@@ -147,7 +147,7 @@ GET /api/trending
 GET /api/filter?genre=&country=&page=
 GET /api/search/{query}
 GET /api/movie/{id}
-GET /api/sources/{id}?season=&episode=         # streams, plus download links on the Max plan
+GET /api/sources/{id}?season=&episode=         # streams, plus download links (not on the free key)
 GET /api/subtitles/{id}?season=&episode=       # VTT subtitle tracks
 ```
 
@@ -232,7 +232,7 @@ also works for the Anime, Manga and Music APIs. Movies serve a small anonymous a
 
 **Q: What format are the streams?**
 A: v2 delivers ad‑free **HLS** (`.m3u8`) that plays natively on mobile/Safari and via hls.js on desktop,
-proxied through us. The legacy v1 API adds download links on the Max plan.
+proxied through us. The legacy v1 API adds download links, which the free key does not include.
 
 **Q: What IDs does it use?**
 A: v2 uses **TMDb integers** with a type of `movie` or `tv`, so your catalog interoperates with
@@ -240,7 +240,7 @@ anything TMDb‑based. Use `/api/v2/find/{imdbId}` to resolve an IMDb id.
 
 **Q: Can I use it in production?**
 A: Yes — one stable, CORS‑enabled JSON shape; documented fields are additive (never removed or renamed
-without notice). Paid plans include more video hours.
+without notice).
 
 ## Links
 
