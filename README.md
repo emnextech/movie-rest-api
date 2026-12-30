@@ -66,7 +66,7 @@ curl "https://api.7lm.app/api/v2/trending" \
 }
 ```
 
-- **Base URL** — `https://api.7lm.app` (the alias `https://api.emnexmovies.cc` also works)
+- **Base URL** — `https://api.7lm.app`
 - **Auth** — `x-api-key: YOUR_KEY` header (or `?api_key=` query param)
 - **Health** — `GET /health`
 
